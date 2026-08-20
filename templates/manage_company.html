@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Manage Companies</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+
+/* RESET */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:#f7f9fc;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* BACK BUTTON */
+.top-nav{
+    position:absolute;
+    top:30px;
+    left:40px;
+}
+
+.back-btn{
+    text-decoration:none;
+    color:#4facfe;
+    font-weight:600;
+}
+
+/* MAIN CARD */
+.container{
+    background:white;
+    padding:50px;
+    border-radius:30px;
+    width:100%;
+    max-width:480px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.08);
+    text-align:center;
+    animation: fadeIn 0.8s ease;
+}
+
+/* HEADER */
+.logo-icon{
+    font-size:50px;
+    color:#4facfe;
+    margin-bottom:15px;
+}
+
+h2{
+    color:#1a2b4c;
+    margin-bottom:5px;
+}
+
+.subtext{
+    font-size:12px;
+    color:#8892a6;
+    margin-bottom:35px;
+}
+
+/* ACTION LIST */
+.action-list{
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+}
+
+/* BOX STYLE */
+.menu-item{
+    width:100%;
+    padding:22px 25px;
+    border-radius:25px;
+    border:1px solid rgba(0,0,0,0.08);
+    background:linear-gradient(135deg,#ffffff,#f4f7fb);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    cursor:pointer;
+    font-family:'Poppins';
+    font-weight:600;
+    transition:0.3s ease;
+    box-shadow:0 5px 15px rgba(0,0,0,0.05);
+
+    /* animation */
+    opacity:0;
+    animation: slideRight 0.5s forwards;
+}
+
+/* stagger animation */
+.menu-item:nth-child(1){ animation-delay:0.2s; }
+.menu-item:nth-child(2){ animation-delay:0.3s; }
+
+/* LEFT */
+.menu-item span{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+/* ICON */
+.menu-item i:first-child{
+    background:#eaf3ff;
+    color:#4facfe;
+    padding:12px;
+    border-radius:50%;
+    font-size:16px;
+}
+
+/* ARROW */
+.menu-item .arrow{
+    color:#bbb;
+    font-size:14px;
+    transition:0.3s;
+}
+
+/* HOVER */
+.menu-item:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 25px rgba(0,0,0,0.1);
+}
+
+.menu-item:hover .arrow{
+    transform:translateX(6px);
+    color:#4facfe;
+}
+
+/* ANIMATIONS */
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(20px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+@keyframes slideRight{
+    from{opacity:0; transform:translateX(20px);}
+    to{opacity:1; transform:translateX(0);}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- BACK -->
+<div class="top-nav">
+    <a href="placement_table" class="back-btn">
+        <i class="fas fa-home"></i> Dashboard
+    </a>
+</div>
+
+<!-- MAIN -->
+<div class="container">
+
+    <i class="fas fa-city logo-icon"></i>
+
+    <h2>Manage Company</h2>
+    <p class="subtext">PARTNER DIRECTORY</p>
+
+    <div class="action-list">
+
+        <button class="menu-item" onclick="window.location.href='/add_company'">
+            <span>
+                <i class="fas fa-plus"></i>
+                Add New Company
+            </span>
+            <i class="fas fa-chevron-right arrow"></i>
+        </button>
+
+        <button class="menu-item" onclick="window.location.href='/view_company'">
+            <span>
+                <i class="fas fa-building"></i>
+                View All Companies
+            </span>
+            <i class="fas fa-chevron-right arrow"></i>
+        </button>
+
+    </div>
+
+</div>
+
+</body>
+</html>

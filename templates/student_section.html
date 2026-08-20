@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Portal | Placement Management System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-navy: #1a2b56;
+            --accent-gold: #ffcc00;
+            --accent-bg: #fff9e6;
+            --bg-light: #f0f4f8;
+            --text-dark: #0a0a23;
+            --text-gray: #7a7a8c;
+            --card-shadow: 0 30px 60px rgba(0, 0, 0, 0.08);
+            --transition-speed: 0.5s;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-light);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--text-dark);
+            padding: 20px;
+            overflow: hidden;
+        }
+
+        /* --- ENHANCED BACKGROUND ANIMATIONS --- */
+        .bg-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .bg-blob {
+            position: absolute;
+            width: 700px;
+            height: 700px;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.6;
+            animation: blobAurora 25s infinite alternate ease-in-out;
+        }
+
+        .blob-1 { background: var(--accent-bg); top: -250px; left: -200px; animation-duration: 22s; }
+        .blob-2 { background: #dbeafe; bottom: -250px; right: -150px; animation-delay: -5s; animation-duration: 28s; }
+        .blob-3 { background: #fae8ff; top: 40%; left: 60%; width: 400px; height: 400px; animation-delay: -10s; opacity: 0.4; }
+
+        @keyframes blobAurora {
+            0% { transform: translate(0, 0) scale(1) rotate(0deg); }
+            33% { transform: translate(150px, 80px) scale(1.1) rotate(15deg); }
+            100% { transform: translate(0, 0) scale(1) rotate(0deg); }
+        }
+
+        /* --- TOP NAV --- */
+        .top-nav {
+            position: absolute;
+            top: 30px;
+            right: 40px;
+            z-index: 100;
+        }
+
+        .logout-btn {
+            color: var(--primary-navy);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: 0.3s;
+            padding: 12px 24px;
+            border-radius: 15px;
+            background: white;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            border: 1px solid rgba(0,0,0,0.02);
+        }
+
+        .logout-btn:hover {
+            color: #e74c3c;
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(231, 76, 60, 0.15);
+        }
+
+        /* --- DASHBOARD CARD --- */
+        .dashboard-card {
+            background: #ffffff;
+            width: 950px;
+            padding: 60px 50px;
+            border-radius: 45px;
+            box-shadow: var(--card-shadow);
+            text-align: center;
+            position: relative;
+            animation: slideInUp 1s cubic-bezier(0.16, 1, 0.3, 1);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            z-index: 10;
+        }
+
+        @keyframes slideInUp {
+            from { opacity: 0; transform: translateY(80px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .logo-box {
+            width: 80px;
+            height: 80px;
+            background: var(--primary-navy);
+            color: var(--accent-gold);
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            margin: 0 auto 30px;
+            box-shadow: 0 15px 30px rgba(26, 43, 86, 0.2);
+            animation: iconEntrance 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes iconEntrance {
+            from { transform: scale(0) rotate(-45deg); }
+            to { transform: scale(1) rotate(0); }
+        }
+
+        .portal-tag {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent-gold);
+            font-weight: 700;
+            margin-bottom: 15px;
+            display: inline-block;
+            background: var(--accent-bg);
+            padding: 5px 15px;
+            border-radius: 12px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .portal-tag::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -100%;
+            width: 50%;
+            height: 200%;
+            background: linear-gradient(to right, transparent, rgba(255,255,255,0.8), transparent);
+            transform: rotate(30deg);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { left: -100%; }
+            20% { left: 150%; }
+            100% { left: 150%; }
+        }
+
+        h1 { font-size: 32px; color: var(--primary-navy); margin-bottom: 50px; font-weight: 800; letter-spacing: 1px; }
+
+        /* --- OPTIONS GRID --- */
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .option-card {
+            background: #fcfdfe;
+            border: 1px solid #ebedf3;
+            padding: 45px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            animation: revealUp 0.6s forwards ease-out;
+        }
+
+        .option-card:nth-child(1) { animation-delay: 0.3s; }
+        .option-card:nth-child(2) { animation-delay: 0.4s; }
+        .option-card:nth-child(3) { animation-delay: 0.5s; }
+
+        @keyframes revealUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .option-card i {
+            font-size: 42px;
+            color: var(--primary-navy);
+            transition: transform 0.4s ease, color 0.4s ease;
+        }
+
+        .option-card h3 {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--primary-navy);
+            letter-spacing: 0.5px;
+        }
+
+        .option-card:hover {
+            background: white;
+            transform: translateY(-12px);
+            box-shadow: 0 25px 50px rgba(26, 43, 86, 0.1);
+            border-color: var(--accent-gold);
+        }
+
+        .option-card:hover i {
+            transform: scale(1.2) rotate(5deg);
+            color: var(--accent-gold);
+        }
+
+        .option-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 5px;
+            background: var(--accent-gold);
+            transition: width 0.4s ease;
+        }
+
+        .option-card:hover::after { width: 100%; }
+
+        /* --- ✨ GEMINI AI ASSISTANT --- */
+        .ai-fab {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 65px;
+            height: 65px;
+            background: var(--primary-navy);
+            color: var(--accent-gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(26, 43, 86, 0.3);
+            z-index: 100;
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 2px solid var(--accent-gold);
+        }
+
+        .ai-fab:hover { transform: scale(1.1) rotate(15deg); }
+
+        .ai-chat-window {
+            position: fixed;
+            bottom: 110px;
+            right: 30px;
+            width: 380px;
+            height: 500px;
+            background: white;
+            border-radius: 30px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+            z-index: 99;
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+            animation: slideUpIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            border: 1px solid #eee;
+        }
+
+        @keyframes slideUpIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        .ai-header {
+            background: var(--primary-navy);
+            color: white;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .ai-header h3 { font-size: 16px; font-weight: 600; }
+        .ai-header h3 span { color: var(--accent-gold); }
+
+        .ai-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            background: #fcfdfe;
+        }
+
+        .msg { padding: 12px 16px; border-radius: 18px; font-size: 13px; max-width: 85%; line-height: 1.5; }
+        .msg-ai { background: #f0f2f5; color: var(--primary-navy); align-self: flex-start; border-bottom-left-radius: 4px; }
+        .msg-user { background: var(--primary-navy); color: white; align-self: flex-end; border-bottom-right-radius: 4px; }
+
+        .ai-input-box { padding: 15px; background: white; border-top: 1px solid #eee; display: flex; gap: 10px; }
+        .ai-input-box input { padding: 10px 15px; flex: 1; border-radius: 10px; border: 1px solid #ebedf3; outline: none; }
+        .ai-send { 
+            background: var(--accent-gold); 
+            border: none; 
+            width: 40px; 
+            height: 40px; 
+            border-radius: 10px; 
+            color: var(--primary-navy); 
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.3s;
+        }
+        .ai-send:hover { transform: scale(1.05); }
+
+        .loading-dots { display: flex; gap: 4px; padding: 5px 0; }
+        .dot { width: 6px; height: 6px; background: #aaa; border-radius: 50%; animation: pulse 1s infinite alternate; }
+        .dot:nth-child(2) { animation-delay: 0.2s; }
+        .dot:nth-child(3) { animation-delay: 0.4s; }
+        @keyframes pulse { from { opacity: 0.3; transform: scale(0.8); } to { opacity: 1; transform: scale(1.2); } }
+
+        @media (max-width: 980px) {
+            .dashboard-card { width: 100%; padding: 40px 20px; }
+            .options-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="bg-container">
+    <div class="bg-blob blob-1"></div>
+    <div class="bg-blob blob-2"></div>
+    <div class="bg-blob blob-3"></div>
+</div>
+
+<div class="top-nav">
+    <a href="/" class="logout-btn">
+        <i class="fas fa-sign-out-alt"></i> Exit Portal
+    </a>
+</div>
+
+<div class="dashboard-card">
+    <div class="logo-box">
+        <i class="fas fa-graduation-cap"></i>
+    </div>
+    <div class="portal-tag">STUDENT DASHBOARD</div>
+    <h1>Student Portal</h1>
+
+    <div class="options-grid">
+        <a href="/add_student" class="option-card">
+            <i class="fas fa-user-plus"></i>
+            <h3>Register Profile</h3>
+        </a>
+
+        <a href="/add_application" class="option-card">
+            <i class="fas fa-file-signature"></i>
+            <h3>Application Entry</h3>
+        </a>
+
+        <a href="/student_status" class="option-card">
+            <i class="fas fa-chart-line"></i>
+            <h3>Placement Status</h3>
+        </a>
+    </div>
+</div>
+
+<!-- ✨ AI ASSISTANT UI -->
+<div class="ai-fab" onclick="toggleChat()">
+    <i class="fas fa-sparkles"></i>
+</div>
+
+<div class="ai-chat-window" id="aiChat">
+    <div class="ai-header">
+        <h3>✨ AI <span>Career</span> Assistant</h3>
+        <i class="fas fa-times" onclick="toggleChat()" style="cursor: pointer;"></i>
+    </div>
+    <div class="ai-messages" id="aiMessages">
+        <div class="msg msg-ai">Welcome to your Student Portal! 👋 How can I assist you with your profile, applications, or placement tracking today?</div>
+    </div>
+    <div class="ai-input-box">
+        <input type="text" id="aiInput" placeholder="Ask about placements..." onkeypress="if(event.key === 'Enter') sendToAI()">
+        <button class="ai-send" onclick="sendToAI()"><i class="fas fa-paper-plane"></i></button>
+    </div>
+</div>
+
+<script>
+    const apiKey = ""; // Environment provided at runtime
+
+    function toggleChat() {
+        const chat = document.getElementById('aiChat');
+        chat.style.display = chat.style.display === 'flex' ? 'none' : 'flex';
+    }
+
+    async function callGemini(prompt) {
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+        const systemPrompt = "You are a specialized Placement Assistant for college students. Provide encouraging, concise, and helpful advice. Keep responses under 3 sentences.";
+        
+        const payload = {
+            contents: [{ parts: [{ text: prompt }] }],
+            systemInstruction: { parts: [{ text: systemPrompt }] }
+        };
+
+        let retries = 5;
+        let delay = 1000;
+
+        for (let i = 0; i < retries; i++) {
+            try {
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                
+                if (!response.ok) throw new Error('API Error');
+                
+                const result = await response.json();
+                return result.candidates?.[0]?.content?.parts?.[0]?.text || "I'm having trouble thinking right now.";
+            } catch (err) {
+                if (i === retries - 1) return "Sorry, I'm offline at the moment. Please try again later!";
+                await new Promise(res => setTimeout(res, delay));
+                delay *= 2;
+            }
+        }
+    }
+
+    async function sendToAI() {
+        const input = document.getElementById('aiInput');
+        const text = input.value.trim();
+        if (!text) return;
+
+        const container = document.getElementById('aiMessages');
+        
+        const userDiv = document.createElement('div');
+        userDiv.className = 'msg msg-user';
+        userDiv.textContent = text;
+        container.appendChild(userDiv);
+        input.value = '';
+        container.scrollTop = container.scrollHeight;
+
+        const loadingDiv = document.createElement('div');
+        loadingDiv.className = 'msg msg-ai';
+        loadingDiv.innerHTML = `<div class="loading-dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>`;
+        container.appendChild(loadingDiv);
+        container.scrollTop = container.scrollHeight;
+
+        const aiResponse = await callGemini(text);
+        
+        loadingDiv.textContent = aiResponse;
+        container.scrollTop = container.scrollHeight;
+    }
+</script>
+
+</body>
+</html>

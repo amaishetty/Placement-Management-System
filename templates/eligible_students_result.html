@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Eligibility Results</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+
+/* RESET */
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:#f7f9fc;
+    padding:40px 20px;
+}
+
+/* CONTAINER */
+.container{
+    background:white;
+    padding:50px;
+    border-radius:30px;
+    max-width:1000px;
+    margin:auto;
+    box-shadow:0 15px 40px rgba(0,0,0,0.08);
+    animation:fadeSlide 0.6s ease;
+}
+
+/* HEADER */
+h2{
+    text-align:center;
+    font-size:26px;
+    font-weight:800;
+    margin-bottom:40px;
+    color:#1a2b4c;
+}
+
+/* TABLE */
+.table-wrapper{
+    border-radius:20px;
+    overflow:hidden;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+/* HEADER */
+th{
+    background:#eaf3ff;
+    color:#4facfe;
+    padding:18px;
+    font-size:13px;
+    font-weight:600;
+}
+
+/* ROW */
+td{
+    padding:16px;
+    text-align:center;
+    border-bottom:1px solid #eee;
+    font-size:14px;
+    color:#2f3e4d;
+}
+
+tr:hover{
+    background:#f4f9ff;
+}
+
+/* NAME */
+td:first-child{
+    font-weight:600;
+    color:#1a2b4c;
+}
+
+/* CGPA */
+.cgpa-text{
+    font-family:monospace;
+    font-weight:600;
+    color:#4facfe;
+}
+
+/* JOB */
+td:nth-child(3){
+    color:#666;
+}
+
+/* REQUIRED CGPA */
+td:nth-child(4){
+    color:#999;
+}
+
+/* BUTTONS */
+.back-nav{
+    margin-top:35px;
+    text-align:center;
+    display:flex;
+    justify-content:center;
+    gap:20px;
+}
+
+button{
+    padding:14px 30px;
+    border-radius:12px;
+    font-weight:600;
+    cursor:pointer;
+    border:none;
+}
+
+/* PRIMARY */
+.btn-primary{
+    background:#4facfe;
+    color:white;
+}
+
+.btn-primary:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 20px rgba(0,0,0,0.1);
+}
+
+/* SECONDARY */
+.btn-secondary{
+    background:#eef5ff;
+    color:#4facfe;
+    border:1px solid #d6e6ff;
+}
+
+.btn-secondary:hover{
+    background:#e2efff;
+}
+
+/* ANIMATION */
+@keyframes fadeSlide{
+    from{opacity:0; transform:translateY(30px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- SAME HEADING -->
+    <h2>Candidates: CGPA ≥ {{cgpa}}</h2>
+
+    <div class="table-wrapper">
+        <table>
+
+            <thead>
+                <tr>
+                    <th><i class="fas fa-user-graduate"></i> Student Name</th>
+                    <th><i class="fas fa-star"></i> Student CGPA</th>
+                    <th><i class="fas fa-briefcase"></i> Job Role</th>
+                    <th><i class="fas fa-check-double"></i> Required CGPA</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for s in students %}
+                <tr>
+                    <td>{{s[0]}}</td>
+                    <td class="cgpa-text">{{s[1]}}</td>
+                    <td>{{s[2]}}</td>
+                    <td class="cgpa-text" style="color:#999;">{{s[3]}}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+    </div>
+
+    <div class="back-nav">
+
+        <button class="btn-secondary" onclick="window.location.href='/eligible_students'">
+            <i class="fas fa-sliders"></i> Change CGPA
+        </button>
+
+        <button class="btn-primary" onclick="window.location.href='/placement_operations'">
+            <i class="fas fa-arrow-left"></i> Operations Console
+        </button>
+
+    </div>
+
+</div>
+
+</body>
+</html>

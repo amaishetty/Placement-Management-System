@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Max Eligibility Results</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+
+/* RESET */
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:#f7f9fc;
+    padding:40px 20px;
+}
+
+/* CONTAINER */
+.container{
+    background:white;
+    padding:50px;
+    border-radius:30px;
+    max-width:900px;
+    margin:auto;
+    box-shadow:0 15px 40px rgba(0,0,0,0.08);
+    animation:fadeSlide 0.6s ease;
+}
+
+/* HEADER */
+h2{
+    text-align:center;
+    font-size:26px;
+    font-weight:800;
+    margin-bottom:40px;
+    color:#1a2b4c;
+}
+
+/* TABLE */
+.table-wrapper{
+    border-radius:20px;
+    overflow:hidden;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+/* HEADER */
+th{
+    background:#eaf3ff;
+    color:#4facfe;
+    padding:18px;
+    font-size:13px;
+    font-weight:600;
+}
+
+/* ROW */
+td{
+    padding:16px;
+    text-align:center;
+    border-bottom:1px solid #eee;
+    font-size:14px;
+    color:#2f3e4d;
+}
+
+tr:hover{
+    background:#f4f9ff;
+}
+
+/* NAME */
+td:first-child{
+    font-weight:600;
+    color:#1a2b4c;
+}
+
+/* CGPA */
+.cgpa-highlight{
+    font-family:monospace;
+    font-weight:700;
+    color:#4facfe;
+}
+
+/* JOB COUNT */
+.job-count-badge{
+    background:#eef5ff;
+    color:#4facfe;
+    padding:6px 14px;
+    border-radius:10px;
+    font-weight:700;
+    border:1px solid #d6e6ff;
+}
+
+/* BUTTON GROUP */
+.back-nav{
+    margin-top:35px;
+    display:flex;
+    justify-content:center;
+    gap:20px;
+}
+
+/* BUTTON */
+button{
+    padding:14px 30px;
+    border-radius:12px;
+    font-weight:600;
+    cursor:pointer;
+    border:none;
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+/* PRIMARY */
+.btn-primary{
+    background:#4facfe;
+    color:white;
+}
+
+.btn-primary:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 20px rgba(0,0,0,0.1);
+}
+
+/* SECONDARY */
+.btn-secondary{
+    background:#eef5ff;
+    color:#4facfe;
+    border:1px solid #d6e6ff;
+}
+
+.btn-secondary:hover{
+    background:#e2efff;
+}
+
+/* ANIMATION */
+@keyframes fadeSlide{
+    from{opacity:0; transform:translateY(30px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Candidates with CGPA ≥ {{cgpa}}</h2>
+
+    <div class="table-wrapper">
+        <table>
+
+            <thead>
+                <tr>
+                    <th><i class="fas fa-user-graduate"></i> Student Name</th>
+                    <th><i class="fas fa-award"></i> CGPA</th>
+                    <th><i class="fas fa-briefcase"></i> Eligible Jobs</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for r in result %}
+                <tr>
+                    <td>{{r[0]}}</td>
+                    <td class="cgpa-highlight">{{r[1]}}</td>
+                    <td><span class="job-count-badge">{{r[2]}}</span></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+    </div>
+
+    <div class="back-nav">
+
+        <button class="btn-secondary" onclick="window.location.href='/max_jobs'">
+            <i class="fas fa-sliders"></i> Change CGPA
+        </button>
+
+        <button class="btn-primary" onclick="window.location.href='/placement_operations'">
+            <i class="fas fa-arrow-left"></i> Operations Console
+        </button>
+
+    </div>
+
+</div>
+
+</body>
+</html>

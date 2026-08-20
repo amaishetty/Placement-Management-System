@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Manage Admin</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+
+/* RESET */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:#f7f9fc;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* BACK */
+.top-nav{
+    position:absolute;
+    top:30px;
+    left:40px;
+}
+
+.back-btn{
+    text-decoration:none;
+    color:#4facfe;
+    font-weight:600;
+}
+
+/* CARD */
+.container{
+    background:white;
+    padding:50px;
+    border-radius:30px;
+    width:100%;
+    max-width:480px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.08);
+    text-align:center;
+    animation: slideUp 0.7s ease;
+}
+
+/* HEADER */
+.logo-icon{
+    font-size:50px;
+    color:#4facfe;
+    margin-bottom:15px;
+}
+
+h2{
+    color:#1a2b4c;
+}
+
+.subtext{
+    font-size:12px;
+    color:#8892a6;
+    margin-top:5px;
+    margin-bottom:30px;
+}
+
+/* MENU */
+.action-list{
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+}
+
+/* BOX STYLE */
+.menu-item{
+    width:100%;
+    padding:22px 25px;
+    border-radius:25px;
+    border:1px solid rgba(0,0,0,0.08);
+    background:linear-gradient(135deg,#ffffff,#f4f7fb);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    cursor:pointer;
+    font-weight:600;
+    transition:0.3s ease;
+    box-shadow:0 5px 15px rgba(0,0,0,0.05);
+}
+
+/* LEFT */
+.menu-item span{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+/* ICON */
+.menu-item i:first-child{
+    background:#eaf3ff;
+    color:#4facfe;
+    padding:12px;
+    border-radius:50%;
+}
+
+/* ARROW */
+.menu-item .arrow{
+    color:#bbb;
+    transition:0.3s;
+}
+
+/* HOVER */
+.menu-item:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 25px rgba(0,0,0,0.1);
+}
+
+.menu-item:hover .arrow{
+    transform:translateX(6px);
+    color:#4facfe;
+}
+
+/* ANIMATION */
+@keyframes slideUp{
+    from{opacity:0; transform:translateY(30px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="top-nav">
+    <a href="placement_table" class="back-btn">
+        <i class="fas fa-home"></i> Dashboard
+    </a>
+</div>
+
+<div class="container">
+
+    <i class="fas fa-shield-halved logo-icon"></i>
+
+    <h2>Manage Admin</h2>
+    <p class="subtext">ROOT PRIVILEGES</p>
+
+    <div class="action-list">
+
+        <button class="menu-item" onclick="window.location.href='/add_admin'">
+            <span><i class="fas fa-user-plus"></i> Add New Admin</span>
+            <i class="fas fa-chevron-right arrow"></i>
+        </button>
+
+        <button class="menu-item" onclick="window.location.href='/view_admin'">
+            <span><i class="fas fa-users"></i> View Staff Directory</span>
+            <i class="fas fa-chevron-right arrow"></i>
+        </button>
+
+        <button class="menu-item" onclick="window.location.href='/update_admin'">
+            <span><i class="fas fa-user-lock"></i> Update Credentials</span>
+            <i class="fas fa-chevron-right arrow"></i>
+        </button>
+
+    </div>
+
+</div>
+
+</body>
+</html>

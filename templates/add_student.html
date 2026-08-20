@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register Student | Placement Management System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-navy: #1a2b56;
+            --accent-gold: #ffcc00;
+            --accent-bg: #fff9e6;
+            --bg-light: #f0f4f8;
+            --text-dark: #0a0a23;
+            --text-gray: #7a7a8c;
+            --card-shadow: 0 30px 60px rgba(0, 0, 0, 0.08);
+            --transition-speed: 0.5s;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-light);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--text-dark);
+            padding: 40px 20px;
+            overflow-x: hidden;
+        }
+
+        /* --- BACKGROUND ANIMATIONS --- */
+        .bg-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .bg-blob {
+            position: absolute;
+            width: 700px;
+            height: 700px;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.6;
+            animation: blobAurora 25s infinite alternate ease-in-out;
+        }
+
+        .blob-1 { background: var(--accent-bg); top: -250px; left: -200px; animation-duration: 22s; }
+        .blob-2 { background: #dbeafe; bottom: -250px; right: -150px; animation-delay: -5s; animation-duration: 28s; }
+        .blob-3 { background: #fae8ff; top: 40%; left: 60%; width: 400px; height: 400px; animation-delay: -10s; opacity: 0.4; }
+
+        @keyframes blobAurora {
+            0% { transform: translate(0, 0) scale(1) rotate(0deg); }
+            33% { transform: translate(150px, 80px) scale(1.1) rotate(15deg); }
+            100% { transform: translate(0, 0) scale(1) rotate(0deg); }
+        }
+
+        /* --- TOP NAV --- */
+        .top-nav {
+            position: absolute;
+            top: 30px;
+            left: 40px;
+            z-index: 100;
+        }
+
+        .back-btn {
+            color: var(--primary-navy);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: 0.3s;
+            padding: 12px 24px;
+            border-radius: 15px;
+            background: white;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            border: 1px solid rgba(0,0,0,0.02);
+        }
+
+        .back-btn:hover {
+            color: var(--accent-gold);
+            transform: translateX(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        /* --- PROGRESS BAR --- */
+        .progress-wrapper {
+            width: 100%;
+            margin-bottom: 40px;
+            position: relative;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 10%;
+        }
+
+        .progress-line {
+            position: absolute;
+            top: 50%;
+            left: 10%;
+            right: 10%;
+            height: 3px;
+            background: #e1e8ef;
+            z-index: 1;
+            transform: translateY(-50%);
+        }
+
+        .progress-fill {
+            position: absolute;
+            top: 50%;
+            left: 10%;
+            height: 3px;
+            background: var(--accent-gold);
+            width: 0%;
+            z-index: 2;
+            transform: translateY(-50%);
+            transition: 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .step-node {
+            width: 40px;
+            height: 40px;
+            background: white;
+            border: 3px solid #e1e8ef;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 3;
+            font-weight: 800;
+            color: #b5b5c3;
+            transition: 0.4s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .step-node.active {
+            border-color: var(--accent-gold);
+            color: var(--primary-navy);
+            box-shadow: 0 0 20px rgba(255, 204, 0, 0.3);
+            transform: scale(1.1);
+        }
+
+        /* --- DASHBOARD CARD --- */
+        .form-card {
+            background: #ffffff;
+            width: 850px;
+            padding: 60px 50px;
+            border-radius: 45px;
+            box-shadow: var(--card-shadow);
+            position: relative;
+            animation: slideInUp 1s cubic-bezier(0.16, 1, 0.3, 1);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            z-index: 10;
+        }
+
+        @keyframes slideInUp {
+            from { opacity: 0; transform: translateY(80px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .header-section { text-align: center; margin-bottom: 40px; }
+        
+        .icon-box {
+            width: 70px;
+            height: 70px;
+            background: var(--primary-navy);
+            color: var(--accent-gold);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            margin: 0 auto 20px;
+            box-shadow: 0 10px 20px rgba(26, 43, 86, 0.15);
+        }
+
+        .portal-tag {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent-gold);
+            font-weight: 700;
+            margin-bottom: 10px;
+            display: inline-block;
+            background: var(--accent-bg);
+            padding: 4px 12px;
+            border-radius: 10px;
+        }
+
+        h1 { font-size: 26px; color: var(--primary-navy); font-weight: 800; text-transform: uppercase; letter-spacing: 1px; }
+
+        /* --- FORM LAYOUT --- */
+        .form-step { display: none; }
+        .form-step.active { display: block; animation: contentReveal 0.6s ease; }
+
+        @keyframes contentReveal { from { opacity: 0; transform: translateY(10px); } }
+
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; }
+        .full-width { grid-column: span 2; }
+        
+        .input-group { display: flex; flex-direction: column; gap: 8px; text-align: left; }
+        label { font-size: 11px; color: var(--text-gray); text-transform: uppercase; letter-spacing: 1.5px; font-weight: 700; padding-left: 5px; }
+
+        .field-container { position: relative; }
+        .field-container i { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); color: #d1d1e0; transition: 0.3s; }
+
+        input, select {
+            width: 100%;
+            padding: 14px 14px 14px 50px;
+            border-radius: 15px;
+            border: 1px solid #ebedf3;
+            background: #fcfdfe;
+            color: var(--primary-navy);
+            outline: none;
+            transition: 0.3s;
+            font-family: inherit;
+            font-size: 14px;
+        }
+
+        input:focus, select:focus { border-color: var(--accent-gold); background: #fff; box-shadow: 0 5px 15px rgba(0,0,0,0.03); }
+        input:focus + i { color: var(--accent-gold); }
+
+        /* Buttons */
+        .btn-container { display: flex; gap: 15px; margin-top: 40px; }
+        
+        .main-btn {
+            flex: 1;
+            padding: 18px;
+            border: none;
+            border-radius: 16px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .next-btn { background: var(--primary-navy); color: var(--accent-gold); box-shadow: 0 10px 25px rgba(26, 43, 86, 0.15); animation: pulseBtn 3s infinite; }
+        .prev-btn { background: #f3f6f9; color: var(--text-gray); }
+
+        @keyframes pulseBtn {
+            0% { box-shadow: 0 10px 25px rgba(26, 43, 86, 0.15); }
+            50% { box-shadow: 0 10px 35px rgba(26, 43, 86, 0.3); }
+            100% { box-shadow: 0 10px 25px rgba(26, 43, 86, 0.15); }
+        }
+
+        .main-btn:hover { transform: translateY(-5px); filter: brightness(1.1); }
+
+        /* --- SUCCESS POPUP --- */
+        #successPopup {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(26, 43, 86, 0.6);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .popup-content {
+            background: #ffffff;
+            padding: 60px;
+            border-radius: 40px;
+            text-align: center;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.2);
+            animation: popupPop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popupPop { from { transform: scale(0.5); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+        .success-icon { font-size: 70px; color: #2ecc71; margin-bottom: 25px; }
+
+        /* --- AI ASSISTANT UI --- */
+        .ai-fab {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 65px;
+            height: 65px;
+            background: var(--primary-navy);
+            color: var(--accent-gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(26, 43, 86, 0.3);
+            z-index: 100;
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 2px solid var(--accent-gold);
+        }
+
+        .ai-fab:hover { transform: scale(1.1) rotate(15deg); }
+
+        .ai-chat-window {
+            position: fixed;
+            bottom: 110px;
+            right: 30px;
+            width: 380px;
+            height: 500px;
+            background: white;
+            border-radius: 30px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+            z-index: 99;
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+            animation: slideUpIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            border: 1px solid #eee;
+        }
+
+        @keyframes slideUpIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        .ai-header { background: var(--primary-navy); color: white; padding: 20px; display: flex; align-items: center; justify-content: space-between; }
+        .ai-header h3 { font-size: 16px; font-weight: 600; }
+        .ai-header h3 span { color: var(--accent-gold); }
+
+        .ai-messages { flex: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; background: #fcfdfe; }
+        .msg { padding: 12px 16px; border-radius: 18px; font-size: 13px; max-width: 85%; line-height: 1.5; }
+        .msg-ai { background: #f0f2f5; color: var(--primary-navy); align-self: flex-start; border-bottom-left-radius: 4px; }
+        .msg-user { background: var(--primary-navy); color: white; align-self: flex-end; border-bottom-right-radius: 4px; }
+
+        .ai-input-box { padding: 15px; background: white; border-top: 1px solid #eee; display: flex; gap: 10px; }
+        .ai-input-box input { padding: 10px 15px; flex: 1; border-radius: 10px; border: 1px solid #ebedf3; outline: none; }
+        .ai-send { background: var(--accent-gold); border: none; width: 40px; height: 40px; border-radius: 10px; color: var(--primary-navy); cursor: pointer; display: flex; align-items: center; justify-content: center; }
+
+        @media (max-width: 900px) {
+            .form-card { width: 100%; padding: 40px 20px; }
+            .form-grid { grid-template-columns: 1fr; }
+            .full-width { grid-column: span 1; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="bg-container">
+    <div class="bg-blob blob-1"></div>
+    <div class="bg-blob blob-2"></div>
+    <div class="bg-blob blob-3"></div>
+</div>
+
+<div class="top-nav">
+    <a href="/student_section" class="back-btn"><i class="fas fa-arrow-left"></i> Back to Section</a>
+</div>
+
+<div class="form-card">
+    <div class="progress-wrapper">
+        <div class="progress-line"></div>
+        <div class="progress-fill" id="progress-active"></div>
+        <div class="step-node active" id="node-1">1</div>
+        <div class="step-node" id="node-2">2</div>
+    </div>
+
+    <form method="POST" id="regForm">
+        <!-- STEP 1: PERSONAL DETAILS -->
+        <div class="form-step active" id="step-1">
+            <div class="header-section">
+                <div class="icon-box"><i class="fas fa-user-circle"></i></div>
+                <div class="portal-tag">Step 01</div>
+                <h1>Personal Details</h1>
+            </div>
+            
+            <div class="form-grid">
+                <div class="input-group">
+                    <label>Full Name</label>
+                    <div class="field-container">
+                        <input type="text" name="name" placeholder="John Doe" required>
+                        <i class="fas fa-user"></i>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Student ID</label>
+                    <div class="field-container">
+                        <input type="text" name="student_id" placeholder="S001" required>
+                        <i class="fas fa-id-card"></i>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Email Address</label>
+                    <div class="field-container">
+                        <input type="email" name="email" placeholder="john@uni.edu" required>
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Phone Number</label>
+                    <div class="field-container">
+                        <input type="text" name="phone" placeholder="+91 9876543210" required>
+                        <i class="fas fa-phone"></i>
+                    </div>
+                </div>
+                <div class="input-group full-width">
+                    <label>Admin ID</label>
+                    <div class="field-container">
+                        <input type="text" name="admin_id" placeholder="AD01" required>
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="btn-container">
+                <button type="button" class="main-btn next-btn" onclick="changeStep(1)">Next Step <i class="fas fa-chevron-right"></i></button>
+            </div>
+        </div>
+
+        <!-- STEP 2: ACADEMIC PROFILE -->
+        <div class="form-step" id="step-2">
+            <div class="header-section">
+                <div class="icon-box"><i class="fas fa-graduation-cap"></i></div>
+                <div class="portal-tag">Step 02</div>
+                <h1>Academic Profile</h1>
+            </div>
+
+            <div class="form-grid">
+                <div class="input-group">
+                    <label>Department</label>
+                    <div class="field-container">
+                        <select name="department" required>
+                            <option value="" disabled selected>Select Dept</option>
+                            <option value="CSE">CSE</option>
+                            <option value="ISE">ISE</option>
+                            <option value="ECE">ECE</option>
+                            <option value="AIML">AIML</option>
+                            <option value="AIDS">AIDS</option>
+                            <option value="EEE">EEE</option>
+                            <option value="Civil">Civil</option>
+                        </select>
+                        <i class="fas fa-university"></i>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>CGPA</label>
+                    <div class="field-container">
+                        <input type="text" name="cgpa" placeholder="3.85" required>
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Graduation Year</label>
+                    <div class="field-container">
+                        <input type="text" name="year" placeholder="2026" required>
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Technical Skill</label>
+                    <div class="field-container">
+                        <input type="text" name="skill" placeholder="Python, Java">
+                        <i class="fas fa-code"></i>
+                    </div>
+                </div>
+                <div class="input-group full-width">
+                    <label>Resume Link</label>
+                    <div class="field-container">
+                        <input type="text" name="resume" placeholder="https://..." required>
+                        <i class="fas fa-link"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="btn-container">
+                <button type="button" class="main-btn prev-btn" onclick="changeStep(-1)">Previous</button>
+                <button type="submit" class="main-btn next-btn">Submit Record <i class="fas fa-check-circle"></i></button>
+            </div>
+        </div>
+    </form>
+</div>
+
+<!-- SUCCESS POPUP -->
+<div id="successPopup">
+    <div class="popup-content">
+        <i class="fas fa-check-circle success-icon"></i>
+        <h2 style="color: var(--primary-navy); font-weight: 800;">Success!</h2>
+        <p style="color: var(--text-gray);">Student record has been successfully added.</p>
+        <p style="margin-top: 15px; font-size: 12px; color: #b5b5c3;">Redirecting...</p>
+    </div>
+</div>
+
+<!-- ✨ AI ASSISTANT UI -->
+<div class="ai-fab" onclick="toggleChat()">
+    <i class="fas fa-sparkles"></i>
+</div>
+
+<div class="ai-chat-window" id="aiChat">
+    <div class="ai-header">
+        <h3>✨ AI <span>Career</span> Assistant</h3>
+        <i class="fas fa-times" onclick="toggleChat()" style="cursor: pointer;"></i>
+    </div>
+    <div class="ai-messages" id="aiMessages">
+        <div class="msg msg-ai">Hi! 👋 Need help choosing a department or formatting your resume link? I'm here to help you register your profile!</div>
+    </div>
+    <div class="ai-input-box">
+        <input type="text" id="aiInput" placeholder="Ask a question..." onkeypress="if(event.key === 'Enter') sendToAI()">
+        <button class="ai-send" onclick="sendToAI()"><i class="fas fa-paper-plane"></i></button>
+    </div>
+</div>
+
+<script>
+    const apiKey = ""; // Runtime key
+
+    function changeStep(n) {
+        const step1 = document.getElementById('step-1');
+        const step2 = document.getElementById('step-2');
+        const progress = document.getElementById('progress-active');
+        const node2 = document.getElementById('node-2');
+
+        if (n === 1) {
+            const inputs = step1.querySelectorAll('input');
+            let valid = true;
+            inputs.forEach(input => { if(!input.checkValidity()) { input.reportValidity(); valid = false; } });
+            
+            if(valid) {
+                step1.classList.remove('active');
+                step2.classList.add('active');
+                progress.style.width = '80%'; // Adjusted for 2 steps
+                node2.classList.add('active');
+            }
+        } else {
+            step2.classList.remove('active');
+            step1.classList.add('active');
+            progress.style.width = '0%';
+            node2.classList.remove('active');
+        }
+    }
+
+    // AI LOGIC
+    function toggleChat() {
+        const chat = document.getElementById('aiChat');
+        chat.style.display = chat.style.display === 'flex' ? 'none' : 'flex';
+    }
+
+    async function callGemini(prompt) {
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+        const systemPrompt = "You are a Placement Assistant. Help students with registration questions. Keep it short (max 2 sentences).";
+        const payload = { contents: [{ parts: [{ text: prompt }] }], systemInstruction: { parts: [{ text: systemPrompt }] } };
+        
+        let retries = 5;
+        let delay = 1000;
+        for (let i = 0; i < retries; i++) {
+            try {
+                const response = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+                if (!response.ok) throw new Error();
+                const result = await response.json();
+                return result.candidates?.[0]?.content?.parts?.[0]?.text || "No response.";
+            } catch {
+                if (i === retries - 1) return "Offline.";
+                await new Promise(r => setTimeout(r, delay));
+                delay *= 2;
+            }
+        }
+    }
+
+    async function sendToAI() {
+        const input = document.getElementById('aiInput');
+        const text = input.value.trim();
+        if (!text) return;
+
+        const container = document.getElementById('aiMessages');
+        const userDiv = document.createElement('div');
+        userDiv.className = 'msg msg-user';
+        userDiv.textContent = text;
+        container.appendChild(userDiv);
+        input.value = '';
+        container.scrollTop = container.scrollHeight;
+
+        const loadingDiv = document.createElement('div');
+        loadingDiv.className = 'msg msg-ai';
+        loadingDiv.innerHTML = 'Thinking...';
+        container.appendChild(loadingDiv);
+        container.scrollTop = container.scrollHeight;
+
+        const aiResponse = await callGemini(text);
+        loadingDiv.textContent = aiResponse;
+        container.scrollTop = container.scrollHeight;
+    }
+
+    // FORM HANDLING
+    document.getElementById('regForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        document.getElementById('successPopup').style.display = 'flex';
+        const formData = new FormData(this);
+        fetch('/add_student', { method: 'POST', body: formData })
+            .then(() => { setTimeout(() => { window.location.href = "/student_section"; }, 2500); });
+    });
+</script>
+
+</body>
+</html>

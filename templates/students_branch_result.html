@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Branch Results</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+
+/* RESET */
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:#f7f9fc;
+    padding:40px 20px;
+}
+
+/* CONTAINER */
+.container{
+    background:white;
+    padding:50px;
+    border-radius:30px;
+    max-width:1100px;
+    margin:auto;
+    box-shadow:0 15px 40px rgba(0,0,0,0.08);
+    animation:fadeSlide 0.6s ease;
+}
+
+/* HEADER */
+h2{
+    text-align:center;
+    font-size:26px;
+    font-weight:800;
+    margin-bottom:35px;
+    color:#1a2b4c;
+}
+
+/* TABLE */
+.table-wrapper{
+    border-radius:20px;
+    overflow:hidden;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+/* HEADER */
+th{
+    background:#eaf3ff;
+    color:#4facfe;
+    padding:18px;
+    font-size:13px;
+    font-weight:600;
+}
+
+/* ROW */
+td{
+    padding:16px;
+    text-align:center;
+    border-bottom:1px solid #eee;
+    font-size:14px;
+    color:#2f3e4d;
+}
+
+tr:hover{
+    background:#f4f9ff;
+}
+
+/* SPECIAL */
+.id-text{
+    font-family:monospace;
+    color:#4facfe;
+}
+
+td:first-child{
+    font-weight:600;
+    color:#1a2b4c;
+}
+
+td:nth-child(4){
+    color:#8892a6;
+}
+
+/* STATUS */
+.status-badge{
+    background:#e3f2fd;
+    color:#2196f3;
+    padding:6px 12px;
+    border-radius:10px;
+    font-size:12px;
+    font-weight:600;
+}
+
+/* BUTTON */
+.back-nav{
+    margin-top:30px;
+    text-align:center;
+}
+
+button{
+    padding:14px 30px;
+    background:#4facfe;
+    color:white;
+    border:none;
+    border-radius:12px;
+    font-weight:600;
+    cursor:pointer;
+}
+
+button:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 20px rgba(0,0,0,0.1);
+}
+
+/* ANIMATION */
+@keyframes fadeSlide{
+    from{opacity:0; transform:translateY(30px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- SAME HEADING -->
+    <h2>{{branch}} Branch Analytics</h2>
+
+    <div class="table-wrapper">
+        <table>
+
+            <thead>
+                <tr>
+                    <th><i class="fas fa-user"></i> Student Name</th>
+                    <th><i class="fas fa-id-badge"></i> Student ID</th>
+                    <th><i class="fas fa-building"></i> Company</th>
+                    <th><i class="fas fa-briefcase"></i> Job Role</th>
+                    <th><i class="fas fa-signal"></i> Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for s in students %}
+                <tr>
+                    <td>{{s[0]}}</td>
+                    <td class="id-text">{{s[1]}}</td>
+                    <td>{{s[2]}}</td>
+                    <td>{{s[3]}}</td>
+                    <td><span class="status-badge">{{s[4]}}</span></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+    </div>
+
+    <div class="back-nav">
+        <button onclick="window.location.href='/placement_operations'">
+            <i class="fas fa-arrow-left"></i> Return to Console
+        </button>
+    </div>
+
+</div>
+
+</body>
+</html>

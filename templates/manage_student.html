@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Students | Placement Management System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-navy: #1e2d53;
+            --accent-blue: #5ba4e6;
+            --bg-light: #f8fbff;
+            --text-gray: #7a869a;
+            --white: #ffffff;
+            --btn-gray: #f1f5f9;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--primary-navy);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        /* --- Top Navigation --- */
+        .top-nav {
+            position: absolute;
+            top: 30px;
+            left: 40px;
+        }
+
+        .back-btn {
+            text-decoration: none;
+            color: var(--text-gray);
+            font-weight: 600;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 20px;
+            border-radius: 12px;
+            background: var(--white);
+            border: 1px solid #edf2f7;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.03);
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            color: var(--accent-blue);
+            transform: translateX(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        /* --- Centered Action Card --- */
+        .card {
+            background: var(--white);
+            padding: 60px 45px;
+            border-radius: 40px;
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.06);
+            width: 100%;
+            max-width: 500px;
+            text-align: center;
+            border: 1px solid rgba(0, 0, 0, 0.01);
+            animation: slideUp 0.6s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- Header Section --- */
+        .header-section {
+            margin-bottom: 45px;
+        }
+
+        .logo-icon {
+            font-size: 55px;
+            color: var(--accent-blue);
+            margin-bottom: 20px;
+            display: inline-block;
+            filter: drop-shadow(0 0 10px rgba(91, 164, 230, 0.2));
+        }
+
+        h1 {
+            font-size: 26px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .status-tag {
+            color: var(--text-gray);
+            font-size: 11px;
+            letter-spacing: 2px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-transform: uppercase;
+        }
+
+        .status-dot {
+            height: 6px;
+            width: 6px;
+            background: var(--accent-blue);
+            border-radius: 50%;
+            box-shadow: 0 0 8px var(--accent-blue);
+        }
+
+        /* --- Action Buttons --- */
+        .action-list {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .menu-item {
+            background: var(--btn-gray);
+            border: 1px solid transparent;
+            padding: 22px 28px;
+            border-radius: 22px;
+            color: var(--primary-navy);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            width: 100%;
+            font-weight: 700;
+            font-size: 15px;
+        }
+
+        .menu-item i:first-child {
+            font-size: 20px;
+            color: var(--accent-blue);
+            margin-right: 18px;
+            transition: 0.3s;
+        }
+
+        .menu-item .arrow {
+            font-size: 12px;
+            opacity: 0.2;
+            transition: 0.4s;
+        }
+
+        .menu-item:hover {
+            background: var(--white);
+            border-color: var(--accent-blue);
+            transform: translateX(12px) scale(1.02);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            color: var(--accent-blue);
+        }
+
+        .menu-item:hover i:first-child {
+            transform: scale(1.2);
+        }
+
+        .menu-item:hover .arrow {
+            opacity: 1;
+            transform: translateX(8px);
+        }
+
+        .menu-item:active {
+            transform: scale(0.98);
+        }
+
+        @media (max-width: 600px) {
+            .card { padding: 40px 25px; margin: 20px; }
+            h1 { font-size: 22px; }
+            .top-nav { left: 20px; top: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-nav">
+        <a href="/placement_table" class="back-btn">
+            <i class="fas fa-home"></i> Dashboard
+        </a>
+    </div>
+
+    <div class="card">
+        <div class="header-section">
+            <i class="fas fa-user-graduate logo-icon"></i>
+            <h1>Manage Students</h1>
+            <div class="status-tag">
+                <span class="status-dot"></span> STUDENT DATABASE CONTROL
+            </div>
+        </div>
+
+        <div class="action-list">
+            <!-- View Student Table -->
+            <a href="/view_students" class="menu-item">
+                <span><i class="fas fa-table-list"></i> View Student Table</span>
+                <i class="fas fa-chevron-right arrow"></i>
+            </a>
+
+            <!-- Update Student Details -->
+            <a href="/update_student" class="menu-item">
+                <span><i class="fas fa-user-pen"></i> Update Student Details</span>
+                <i class="fas fa-chevron-right arrow"></i>
+            </a>
+        </div>
+    </div>
+
+</body>
+</html>

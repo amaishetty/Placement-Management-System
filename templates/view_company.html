@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Company Directory</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+
+/* RESET */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:#f7f9fc;
+    padding:40px;
+}
+
+/* BACK */
+.back-nav{
+    margin-bottom:20px;
+}
+
+.btn-back{
+    text-decoration:none;
+    color:#4facfe;
+    font-weight:600;
+}
+
+/* HEADER */
+.header{
+    text-align:center;
+    margin-bottom:25px;
+    animation: fadeInDown 0.7s ease;
+}
+
+.header h1{
+    font-size:28px;
+    color:#1a2b4c;
+}
+
+/* SEARCH */
+.search-container{
+    display:flex;
+    gap:15px;
+    margin-bottom:25px;
+    animation: slideUp 0.7s ease;
+}
+
+.input-box, .filter-box{
+    flex:1;
+    position:relative;
+}
+
+.input-box i, .filter-box i{
+    position:absolute;
+    left:15px;
+    top:50%;
+    transform:translateY(-50%);
+    color:#4facfe;
+}
+
+input, select{
+    width:100%;
+    padding:12px 12px 12px 45px;
+    border-radius:12px;
+    border:1px solid #ddd;
+    font-family:'Poppins';
+    outline:none;
+}
+
+/* TABLE */
+.table-wrapper{
+    background:white;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 10px 30px rgba(0,0,0,0.05);
+    animation: slideUp 0.8s ease;
+}
+
+.table-container{
+    max-height:60vh;
+    overflow-y:auto;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th{
+    background:#eaf3ff;
+    padding:15px;
+    color:#4facfe;
+    text-align:left;
+    font-size:13px;
+}
+
+td{
+    padding:14px;
+    border-bottom:1px solid #eee;
+    font-size:14px;
+}
+
+tr:hover{
+    background:#f4f9ff;
+}
+
+/* SPECIAL */
+.id-badge{
+    color:#4facfe;
+    font-weight:600;
+}
+
+.industry-tag{
+    background:#e3f2fd;
+    color:#2196f3;
+    padding:4px 10px;
+    border-radius:8px;
+    font-size:12px;
+}
+
+/* ANIMATIONS */
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="back-nav">
+    <a href="/manage_company" class="btn-back">
+        <i class="fas fa-arrow-left"></i> Back to Company Management
+    </a>
+</div>
+
+<div class="header">
+    <h1>Company Directory</h1>
+</div>
+
+<div class="search-container">
+
+    <div class="input-box">
+        <i class="fas fa-search"></i>
+        <input type="text" id="companySearch" placeholder="Filter by Name..." onkeyup="combinedFilter()">
+    </div>
+
+    <div class="filter-box">
+        <i class="fas fa-filter"></i>
+        <select id="industryFilter" onchange="combinedFilter()">
+            <option value="">All Industries</option>
+            <option value="IT">IT</option>
+            <option value="FINANCE">FINANCE</option>
+            <option value="CORE">CORE</option>
+            <option value="Manufacturing">Manufacturing</option>
+            <option value="Healthcare">Healthcare</option>
+            <option value="Education">Education</option>
+            <option value="E-commerce">E-commerce</option>
+        </select>
+    </div>
+
+</div>
+
+<div class="table-wrapper">
+<div class="table-container">
+
+<table id="companyTable">
+
+<thead>
+<tr>
+<th>ID</th>
+<th>Company Name</th>
+<th>Location</th>
+<th>Industry</th>
+<th>HR Lead</th>
+<th>Contact Info</th>
+<th>Admin Access</th>
+</tr>
+</thead>
+
+<tbody>
+{% for c in companies %}
+<tr>
+<td class="id-badge">{{c[0]}}</td>
+<td class="company-name-cell">{{c[1]}}</td>
+<td>{{c[2]}}</td>
+<td class="industry-cell"><span class="industry-tag">{{c[3]}}</span></td>
+<td>{{c[4]}}</td>
+<td>{{c[5]}}</td>
+<td>#{{c[6]}}</td>
+</tr>
+{% endfor %}
+</tbody>
+
+</table>
+
+</div>
+</div>
+
+<script>
+function combinedFilter() {
+    let nameFilter = document.getElementById("companySearch").value.toUpperCase();
+    let industryFilter = document.getElementById("industryFilter").value.toUpperCase();
+    let table = document.getElementById("companyTable");
+    let tr = table.getElementsByTagName("tr");
+
+    for (let i = 1; i < tr.length; i++) {
+        let nameTd = tr[i].getElementsByClassName("company-name-cell")[0];
+        let industryTd = tr[i].getElementsByClassName("industry-cell")[0];
+
+        if (nameTd && industryTd) {
+            let nameVal = nameTd.textContent || nameTd.innerText;
+            let industryVal = industryTd.textContent || industryTd.innerText;
+
+            let nameMatch = nameVal.toUpperCase().indexOf(nameFilter) > -1;
+            let industryMatch = industryFilter === "" || industryVal.toUpperCase() === industryFilter;
+
+            tr[i].style.display = (nameMatch && industryMatch) ? "" : "none";
+        }
+    }
+}
+</script>
+
+</body>
+</html>

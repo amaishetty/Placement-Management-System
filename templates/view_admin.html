@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Admin Directory</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+
+/* RESET */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:#f7f9fc;
+    padding:40px 20px;
+}
+
+/* BACK */
+.back-nav{
+    max-width:1100px;
+    margin:auto;
+    margin-bottom:20px;
+}
+
+.btn-back{
+    text-decoration:none;
+    color:#4facfe;
+    font-weight:600;
+}
+
+/* HEADER */
+.header-container{
+    text-align:center;
+    margin-bottom:25px;
+}
+
+h2{
+    font-size:28px;
+    color:#1a2b4c;
+}
+
+.subtext{
+    color:#8892a6;
+    font-size:12px;
+    letter-spacing:2px;
+}
+
+/* TABLE CARD */
+.table-wrapper{
+    background:white;
+    border-radius:20px;
+    max-width:1100px;
+    margin:auto;
+    overflow:hidden;
+    box-shadow:0 10px 30px rgba(0,0,0,0.05);
+}
+
+.table-container{
+    overflow:auto;
+    max-height:65vh;
+}
+
+/* TABLE */
+table{
+    width:100%;
+    border-collapse:collapse;
+    table-layout:fixed;
+}
+
+th, td{
+    padding:16px 20px;
+}
+
+th{
+    background:#eaf3ff;
+    color:#4facfe;
+    font-size:13px;
+    font-weight:600;
+}
+
+td{
+    border-bottom:1px solid #eee;
+    font-size:14px;
+    color:#2f3e4d;
+}
+
+/* ALIGN */
+th:nth-child(1), td:nth-child(1),
+th:nth-child(2), td:nth-child(2),
+th:nth-child(3), td:nth-child(3){
+    text-align:left;
+}
+
+th:nth-child(4), td:nth-child(4),
+th:nth-child(5), td:nth-child(5){
+    text-align:center;
+}
+
+/* HOVER */
+tr:hover{
+    background:#f4f9ff;
+}
+
+/* SPECIAL */
+.admin-id{
+    color:#4facfe;
+    font-weight:600;
+}
+
+.name-cell{
+    font-weight:600;
+    color:#1a2b4c;
+}
+
+.pass-mask{
+    color:#999;
+    letter-spacing:2px;
+}
+
+.super-badge{
+    background:#e3f2fd;
+    color:#2196f3;
+    padding:5px 10px;
+    border-radius:8px;
+    font-size:12px;
+}
+
+/* ANIMATION */
+.table-wrapper{
+    animation:slideUp 0.7s ease;
+}
+
+@keyframes slideUp{
+    from{opacity:0; transform:translateY(30px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="back-nav">
+    <a href="manage_admin" class="btn-back">
+        <i class="fas fa-arrow-left"></i> Back
+    </a>
+</div>
+
+<div class="header-container">
+    <h2>Admin Directory</h2>
+    <p class="subtext">SYSTEM ACCESS REGISTRY</p>
+</div>
+
+<div class="table-wrapper">
+<div class="table-container">
+
+<table>
+
+<thead>
+<tr>
+<th>ID</th>
+<th>Admin Name</th>
+<th>Email</th>
+<th>Password</th>
+<th>Super Admin</th>
+</tr>
+</thead>
+
+<tbody>
+{% for a in admins %}
+<tr>
+<td class="admin-id">{{a[0]}}</td>
+<td class="name-cell">{{a[1]}}</td>
+<td>{{a[2]}}</td>
+<td class="pass-mask">••••••••</td>
+<td><span class="super-badge">{{a[4]}}</span></td>
+</tr>
+{% endfor %}
+</tbody>
+
+</table>
+
+</div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Non-Applied Students</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+
+/* RESET */
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:#f7f9fc;
+    padding:40px 20px;
+}
+
+/* CONTAINER */
+.container{
+    background:white;
+    padding:50px;
+    border-radius:30px;
+    max-width:1100px;
+    margin:auto;
+    box-shadow:0 15px 40px rgba(0,0,0,0.08);
+    animation:fadeSlide 0.6s ease;
+}
+
+/* HEADER */
+h2{
+    text-align:center;
+    font-size:28px;
+    font-weight:800;
+    margin-bottom:40px;
+    color:#1a2b4c;
+}
+
+/* TABLE */
+.table-wrapper{
+    border-radius:20px;
+    overflow:hidden;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+/* HEADER */
+th{
+    background:#eaf3ff;
+    color:#4facfe;
+    padding:18px;
+    font-size:13px;
+    font-weight:600;
+}
+
+/* ROW */
+td{
+    padding:16px;
+    text-align:center;
+    border-bottom:1px solid #eee;
+    font-size:14px;
+    color:#2f3e4d;
+}
+
+tr:hover{
+    background:#f4f9ff;
+}
+
+/* ID */
+.id-text{
+    font-family:monospace;
+    color:#4facfe;
+    font-weight:600;
+}
+
+/* NAME */
+td:nth-child(2){
+    font-weight:600;
+    color:#1a2b4c;
+}
+
+/* BRANCH BADGE */
+.branch-badge{
+    background:#eef5ff;
+    padding:5px 12px;
+    border-radius:8px;
+    font-size:12px;
+    border:1px solid #d6e6ff;
+    color:#4facfe;
+}
+
+/* CGPA */
+.cgpa-highlight{
+    color:#4facfe;
+    font-weight:700;
+}
+
+/* BUTTON */
+.back-nav{
+    margin-top:35px;
+    text-align:center;
+}
+
+button{
+    padding:14px 30px;
+    background:#4facfe;
+    color:white;
+    border:none;
+    border-radius:12px;
+    font-weight:600;
+    cursor:pointer;
+}
+
+button:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 20px rgba(0,0,0,0.1);
+}
+
+/* ANIMATION */
+@keyframes fadeSlide{
+    from{opacity:0; transform:translateY(30px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Not-Applied Students</h2>
+
+    <div class="table-wrapper">
+        <table>
+
+            <thead>
+                <tr>
+                    <th><i class="fas fa-id-card"></i> Student ID</th>
+                    <th><i class="fas fa-user-tag"></i> Student Name</th>
+                    <th><i class="fas fa-code-branch"></i> Branch</th>
+                    <th><i class="fas fa-star"></i> CGPA</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for s in students %}
+                <tr>
+                    <td class="id-text">{{s[0]}}</td>
+                    <td>{{s[1]}}</td>
+                    <td><span class="branch-badge">{{s[2]}}</span></td>
+                    <td class="cgpa-highlight">{{s[3]}}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+    </div>
+
+    <div class="back-nav">
+        <button onclick="window.location.href='/placement_operations'">
+            <i class="fas fa-arrow-left"></i> Operations Console
+        </button>
+    </div>
+
+</div>
+
+</body>
+</html>

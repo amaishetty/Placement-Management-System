@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Create Admin</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+
+/* RESET */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:#f7f9fc;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+/* BACK */
+.top-nav{
+    position:absolute;
+    top:30px;
+    left:40px;
+}
+
+.back-btn{
+    text-decoration:none;
+    color:#4facfe;
+    font-weight:600;
+}
+
+/* CARD */
+.container{
+    background:white;
+    padding:45px;
+    border-radius:30px;
+    width:100%;
+    max-width:650px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.08);
+    animation:slideUp 0.7s ease;
+}
+
+/* HEADER */
+.header-section{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.header-section i{
+    font-size:45px;
+    color:#4facfe;
+    margin-bottom:10px;
+}
+
+h2{
+    color:#1a2b4c;
+}
+
+.subtext{
+    color:#8892a6;
+    font-size:12px;
+    margin-top:5px;
+}
+
+/* ERROR */
+.error-message{
+    background:#ffe6e6;
+    color:#ff4d4d;
+    padding:12px;
+    border-radius:10px;
+    margin-bottom:20px;
+    font-size:13px;
+    text-align:center;
+}
+
+/* GRID */
+.form-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+}
+
+.full-width{
+    grid-column:span 2;
+}
+
+/* INPUT */
+.input-group label{
+    display:block;
+    font-size:12px;
+    color:#4facfe;
+    margin-bottom:5px;
+    font-weight:600;
+}
+
+.input-wrapper{
+    position:relative;
+}
+
+.input-wrapper i{
+    position:absolute;
+    left:15px;
+    top:50%;
+    transform:translateY(-50%);
+    color:#4facfe;
+}
+
+input{
+    width:100%;
+    padding:12px 12px 12px 45px;
+    border-radius:12px;
+    border:1px solid #ddd;
+    outline:none;
+    font-family:'Poppins';
+}
+
+/* BUTTON */
+button{
+    width:100%;
+    margin-top:25px;
+    padding:14px;
+    background:#4facfe;
+    color:white;
+    border:none;
+    border-radius:15px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 20px rgba(0,0,0,0.1);
+}
+
+/* ANIMATION */
+@keyframes slideUp{
+    from{opacity:0;transform:translateY(30px);}
+    to{opacity:1;transform:translateY(0);}
+}
+
+/* MOBILE */
+@media(max-width:600px){
+    .form-grid{
+        grid-template-columns:1fr;
+    }
+    .full-width{
+        grid-column:span 1;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="top-nav">
+    <a href="/manage_admin" class="back-btn">
+        <i class="fas fa-arrow-left"></i> Manage Admins
+    </a>
+</div>
+
+<div class="container">
+
+    <div class="header-section">
+        <i class="fas fa-user-shield"></i>
+        <h2>Create Admin</h2>
+        <p class="subtext">SYSTEM PRIVILEGE ASSIGNMENT</p>
+    </div>
+
+    {% if error %}
+    <div class="error-message">
+        <i class="fas fa-circle-exclamation"></i> {{ error }}
+    </div>
+    {% endif %}
+
+    <form method="POST">
+
+        <div class="form-grid">
+
+            <div class="input-group">
+                <label>Unique ID</label>
+                <div class="input-wrapper">
+                    <input type="text" name="admin_id" placeholder="ADM-000" required>
+                    <i class="fas fa-id-badge"></i>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>Full Name</label>
+                <div class="input-wrapper">
+                    <input type="text" name="name" placeholder="John Doe" required>
+                    <i class="fas fa-user"></i>
+                </div>
+            </div>
+
+            <div class="input-group full-width">
+                <label>Email Address</label>
+                <div class="input-wrapper">
+                    <input type="email" name="email" placeholder="admin@system.com" required>
+                    <i class="fas fa-envelope"></i>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>Access Password</label>
+                <div class="input-wrapper">
+                    <input type="password" name="password" placeholder="••••••••" required>
+                    <i class="fas fa-lock"></i>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>Privilege Level</label>
+                <div class="input-wrapper">
+                    <input type="text" name="super_admin" placeholder="Super / Standard">
+                    <i class="fas fa-key"></i>
+                </div>
+            </div>
+
+        </div>
+
+        <button type="submit">
+            Create Admin <i class="fas fa-check"></i>
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

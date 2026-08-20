@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Application Status</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+
+/* RESET */
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:#f7f9fc;
+    padding:40px 20px;
+}
+
+/* ✅ ONLY PAGE LOAD ANIMATION */
+.container{
+    background:white;
+    padding:40px;
+    border-radius:30px;
+    max-width:1100px;
+    margin:auto;
+    box-shadow:0 15px 40px rgba(0,0,0,0.08);
+    animation:fadeSlide 0.7s ease;
+}
+
+/* HEADER */
+h2{
+    text-align:center;
+    font-size:28px;
+    color:#1a2b4c;
+    margin-bottom:25px;
+}
+
+/* FILTER */
+.filter-section{
+    display:flex;
+    justify-content:center;
+    margin-bottom:25px;
+}
+
+.filter-wrapper{
+    position:relative;
+    width:100%;
+    max-width:350px;
+}
+
+.left-icon{
+    position:absolute;
+    left:15px;
+    top:50%;
+    transform:translateY(-50%);
+    color:#4facfe;
+}
+
+.right-icon{
+    position:absolute;
+    right:15px;
+    top:50%;
+    transform:translateY(-50%);
+    color:#888;
+    font-size:12px;
+    pointer-events:none;
+}
+
+/* SELECT */
+select{
+    width:100%;
+    padding:12px 40px 12px 45px;
+    border-radius:12px;
+    border:1px solid #ddd;
+    font-family:'Poppins';
+    outline:none;
+    appearance:none;
+}
+
+/* TABLE */
+.table-wrapper{
+    border-radius:20px;
+    overflow:hidden;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    table-layout:fixed;
+}
+
+th{
+    padding:16px;
+    background:#eaf3ff;
+    color:#4facfe;
+    font-size:13px;
+}
+
+/* ❌ NO ROW ANIMATION */
+td{
+    padding:16px;
+    border-bottom:1px solid #eee;
+    text-align:center;
+    font-size:14px;
+    color:#2f3e4d;
+}
+
+/* HOVER ONLY (NO ANIMATION) */
+tr:hover{
+    background:#f4f9ff;
+}
+
+/* SPECIAL */
+td:first-child{
+    font-family:monospace;
+    color:#4facfe;
+}
+
+td:nth-child(2){
+    font-weight:600;
+    color:#1a2b4c;
+}
+
+/* STATUS */
+.status-badge{
+    background:#e3f2fd;
+    color:#2196f3;
+    padding:6px 12px;
+    border-radius:10px;
+    font-size:12px;
+    font-weight:600;
+}
+
+/* BUTTON */
+.back-nav{
+    margin-top:25px;
+    text-align:center;
+}
+
+button{
+    padding:12px 25px;
+    background:#4facfe;
+    color:white;
+    border:none;
+    border-radius:12px;
+    font-weight:600;
+    cursor:pointer;
+}
+
+button:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 20px rgba(0,0,0,0.1);
+}
+
+/* PAGE LOAD ANIMATION */
+@keyframes fadeSlide{
+    from{opacity:0; transform:translateY(30px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Application Status</h2>
+
+    <!-- FILTER -->
+    <div class="filter-section">
+        <div class="filter-wrapper">
+
+            <i class="fas fa-filter left-icon"></i>
+
+            <select id="statusFilter" onchange="filterStudents()">
+                <option value="" disabled selected>Select Status</option>
+                <option value="ALL">All</option>
+                <option value="Applied">Applied</option>
+                <option value="Shortlisted">Shortlisted</option>
+                <option value="Selected">Selected</option>
+                <option value="Rejected">Rejected</option>
+            </select>
+
+            <i class="fas fa-chevron-down right-icon"></i>
+
+        </div>
+    </div>
+
+    <!-- TABLE -->
+    <div class="table-wrapper">
+        <table id="studentTable">
+
+            <thead>
+                <tr>
+                    <th>Student ID</th>
+                    <th>Student Name</th>
+                    <th>Company</th>
+                    <th>Job Role</th>
+                    <th>Salary</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for s in students %}
+                <tr>
+                    <td>{{s[0]}}</td>
+                    <td>{{s[1]}}</td>
+                    <td>{{s[2]}}</td>
+                    <td>{{s[3]}}</td>
+                    <td>{{s[4]}}</td>
+                    <td class="status-cell">
+                        <span class="status-badge">{{s[5]}}</span>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+    </div>
+
+    <!-- BACK BUTTON -->
+    <div class="back-nav">
+        <button onclick="window.location.href='/placement_operations'">
+            <i class="fas fa-arrow-left"></i> Back
+        </button>
+    </div>
+
+</div>
+
+<script>
+function filterStudents() {
+    const filter = document.getElementById("statusFilter").value.toUpperCase();
+    const table = document.getElementById("studentTable");
+    const tr = table.getElementsByTagName("tr");
+
+    for (let i = 1; i < tr.length; i++) {
+        const td = tr[i].getElementsByClassName("status-cell")[0];
+        if (td) {
+            const txtValue = td.textContent || td.innerText;
+            tr[i].style.display =
+                (filter === "ALL" || txtValue.toUpperCase().trim() === filter)
+                ? "" : "none";
+        }
+    }
+}
+</script>
+
+</body>
+</html>

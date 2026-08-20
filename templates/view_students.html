@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Student Records</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+
+/* RESET */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:#f7f9fc;
+    padding:40px;
+}
+
+/* BACK */
+.back{
+    margin-bottom:20px;
+}
+
+.back a{
+    text-decoration:none;
+    color:#4facfe;
+    font-weight:500;
+}
+
+/* HEADER */
+.header{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.header h1{
+    font-size:28px;
+    color:#1a2b4c;
+    letter-spacing:2px;
+}
+
+.header p{
+    color:#8892a6;
+    font-size:12px;
+    letter-spacing:2px;
+}
+
+/* SEARCH BAR */
+.search-container{
+    display:flex;
+    gap:15px;
+    margin-bottom:25px;
+}
+
+.input-box{
+    flex:2;
+    position:relative;
+}
+
+.filter-box{
+    flex:1;
+    position:relative;
+}
+
+.input-box i,
+.filter-box i{
+    position:absolute;
+    left:15px;
+    top:50%;
+    transform:translateY(-50%);
+    color:#4facfe;
+}
+
+.input-box input,
+.filter-box select{
+    width:100%;
+    padding:12px 12px 12px 45px;
+    border-radius:12px;
+    border:1px solid #ddd;
+    outline:none;
+    font-family:'Poppins';
+    background:white;
+}
+
+/* TABLE */
+.table-wrapper{
+    background:white;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 10px 30px rgba(0,0,0,0.05);
+}
+
+.table-container{
+    max-height:60vh;
+    overflow-y:auto;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th{
+    background:#eaf3ff;
+    padding:15px;
+    text-align:left;
+    color:#4facfe;
+    font-size:13px;
+}
+
+td{
+    padding:15px;
+    border-bottom:1px solid #eee;
+    font-size:14px;
+}
+
+tr:hover{
+    background:#f4f9ff;
+}
+
+/* BADGE */
+.badge{
+    background:#e3f2fd;
+    color:#2196f3;
+    padding:4px 10px;
+    border-radius:8px;
+    font-size:12px;
+    font-weight:600;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- BACK -->
+<div class="back">
+    <a href="/manage_student"><i class="fas fa-arrow-left"></i> Back to Student Management</a>
+</div>
+
+<!-- HEADER -->
+<div class="header">
+    <h1><i class="fas fa-database"></i> STUDENT RECORDS</h1>
+    <p>SECURE DATABASE DIRECTORY</p>
+</div>
+
+<!-- SEARCH -->
+<div class="search-container">
+
+    <div class="input-box">
+        <i class="fas fa-search"></i>
+        <input type="text" id="nameSearch" placeholder="Filter by Name..." onkeyup="combinedFilter()">
+    </div>
+
+    <div class="filter-box">
+        <i class="fas fa-filter"></i>
+        <select id="branchFilter" onchange="combinedFilter()">
+            <option value="">All Branches</option>
+            <option value="CSE">CSE</option>
+            <option value="ISE">ISE</option>
+            <option value="ECE">ECE</option>
+            <option value="AIML">AIML</option>
+            <option value="MECH">MECH</option>
+        </select>
+    </div>
+
+    <div class="filter-box">
+        <i class="fas fa-calendar-alt"></i>
+        <select id="yearFilter" onchange="combinedFilter()">
+            <option value="">All Years</option>
+            <option value="2023">2023</option>
+            <option value="2024">2024</option>
+            <option value="2025">2025</option>
+            <option value="2026">2026</option>
+            <option value="2027">2027</option>
+            <option value="2028">2028</option>
+            <option value="2029">2029</option>
+        </select>
+    </div>
+
+</div>
+
+<!-- TABLE -->
+<div class="table-wrapper">
+<div class="table-container">
+
+<table id="studentTable">
+
+<thead>
+<tr>
+<th># ID</th>
+<th>NAME</th>
+<th>DEPT</th>
+<th>EMAIL</th>
+<th>PHONE</th>
+<th>CGPA</th>
+<th>YEAR</th>
+</tr>
+</thead>
+
+<tbody>
+{% for student in students %}
+<tr>
+<td style="color:#4facfe;font-weight:600;">{{ student[0] }}</td>
+<td class="student-name">{{ student[1] }}</td>
+<td class="student-dept">{{ student[2] }}</td>
+<td>{{ student[3] }}</td>
+<td>{{ student[4] }}</td>
+<td><span class="badge">{{ student[5] }}</span></td>
+<td class="student-year">{{ student[6] }}</td>
+</tr>
+{% endfor %}
+</tbody>
+
+</table>
+
+</div>
+</div>
+
+<!-- SCRIPT (UNCHANGED) -->
+<script>
+function combinedFilter() {
+    let nameInput = document.getElementById("nameSearch");
+    let branchInput = document.getElementById("branchFilter");
+    let yearInput = document.getElementById("yearFilter");
+    
+    let nameFilter = nameInput.value.toUpperCase();
+    let branchFilter = branchInput.value.toUpperCase();
+    let yearFilter = yearInput.value.toUpperCase();
+    
+    let table = document.getElementById("studentTable");
+    let tr = table.getElementsByTagName("tr");
+
+    for (let i = 1; i < tr.length; i++) {
+        let nameTd = tr[i].getElementsByClassName("student-name")[0];
+        let deptTd = tr[i].getElementsByClassName("student-dept")[0];
+        let yearTd = tr[i].getElementsByClassName("student-year")[0];
+
+        if (nameTd && deptTd && yearTd) {
+            let nameVal = nameTd.textContent || nameTd.innerText;
+            let deptVal = deptTd.textContent || deptTd.innerText;
+            let yearVal = yearTd.textContent || yearTd.innerText;
+
+            let nameMatch = nameVal.toUpperCase().indexOf(nameFilter) > -1;
+            let branchMatch = branchFilter === "" || deptVal.toUpperCase() === branchFilter;
+            let yearMatch = yearFilter === "" || yearVal.toUpperCase().indexOf(yearFilter) > -1;
+
+            if (nameMatch && branchMatch && yearMatch) {
+                tr[i].style.display = "";
+            } else {
+                tr[i].style.display = "none";
+            }
+        }
+    }
+}
+</script>
+
+</body>
+</html>

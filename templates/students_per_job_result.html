@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Application Volume Result</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+
+/* RESET */
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:#f7f9fc;
+    padding:40px 20px;
+}
+
+/* CONTAINER */
+.container{
+    background:white;
+    padding:50px;
+    border-radius:30px;
+    max-width:650px;
+    margin:auto;
+    box-shadow:0 15px 40px rgba(0,0,0,0.08);
+    text-align:center;
+    animation:fadeSlide 0.6s ease;
+}
+
+/* HEADER */
+h2{
+    font-size:26px;
+    font-weight:800;
+    margin-bottom:40px;
+    color:#1a2b4c;
+}
+
+/* CARD */
+.stats-display{
+    background:#f4f9ff;
+    border:1px solid #e0ecff;
+    border-radius:20px;
+    padding:30px;
+    margin-bottom:35px;
+}
+
+/* ROW */
+.data-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 0;
+    border-bottom:1px solid #eaeaea;
+}
+
+.data-row:last-child{
+    border-bottom:none;
+}
+
+/* LABEL */
+.label-text{
+    color:#8892a6;
+    font-size:12px;
+    text-transform:uppercase;
+    font-weight:600;
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.label-text i{
+    color:#4facfe;
+}
+
+/* VALUE */
+.value-text{
+    color:#1a2b4c;
+    font-weight:700;
+    font-size:18px;
+}
+
+/* COUNT */
+.count-highlight{
+    color:#4facfe;
+    font-family:monospace;
+    font-size:20px;
+}
+
+/* BUTTONS */
+.button-group{
+    display:flex;
+    gap:15px;
+    justify-content:center;
+}
+
+button{
+    flex:1;
+    padding:14px;
+    border-radius:12px;
+    font-weight:600;
+    cursor:pointer;
+    border:none;
+}
+
+/* PRIMARY */
+.btn-primary{
+    background:#4facfe;
+    color:white;
+}
+
+.btn-primary:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 20px rgba(0,0,0,0.1);
+}
+
+/* SECONDARY */
+.btn-secondary{
+    background:#eef5ff;
+    color:#4facfe;
+    border:1px solid #d6e6ff;
+}
+
+.btn-secondary:hover{
+    background:#e2efff;
+}
+
+/* ANIMATION */
+@keyframes fadeSlide{
+    from{opacity:0; transform:translateY(30px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Job Volume Result</h2>
+
+    <div class="stats-display">
+        {% for r in result %}
+
+        <div class="data-row">
+            <span class="label-text">
+                <i class="fas fa-briefcase"></i> Job Role
+            </span>
+            <span class="value-text">{{r[0]}}</span>
+        </div>
+
+        <div class="data-row">
+            <span class="label-text">
+                <i class="fas fa-users"></i> Total Applied
+            </span>
+            <span class="value-text count-highlight">{{r[1]}}</span>
+        </div>
+
+        {% endfor %}
+    </div>
+
+    <div class="button-group">
+
+        <button class="btn-secondary" onclick="window.location.href='/students_per_job'">
+            <i class="fas fa-search"></i> New Search
+        </button>
+
+        <button class="btn-primary" onclick="window.location.href='/placement_operations'">
+            <i class="fas fa-arrow-left"></i> Console
+        </button>
+
+    </div>
+
+</div>
+
+</body>
+</html>

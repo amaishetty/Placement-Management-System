@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Placement Management System | Admin Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-navy: #1e2d53;
+            --accent-blue: #5ba4e6;
+            --bg-light: #f8fbff;
+            --text-gray: #7a869a;
+            --white: #ffffff;
+            --btn-gray: #f1f5f9;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--primary-navy);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            padding: 40px 20px;
+        }
+
+        /* --- Navigation --- */
+        .top-nav {
+            position: absolute;
+            top: 30px;
+            left: 40px;
+        }
+
+        .back-btn {
+            text-decoration: none;
+            color: var(--accent-blue);
+            font-weight: 700;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            letter-spacing: 0.5px;
+            transition: 0.3s;
+        }
+        
+        .back-btn:hover { transform: translateX(-5px); }
+
+        /* --- Main Portal Card --- */
+        .card {
+            background: var(--white);
+            padding: 60px 45px;
+            border-radius: 40px;
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.06);
+            width: 100%;
+            max-width: 650px;
+            text-align: center;
+            border: 1px solid rgba(0, 0, 0, 0.01);
+            animation: slideUp 0.6s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- Logo & Tags --- */
+        .portal-icon {
+            background: var(--primary-navy);
+            width: 70px;
+            height: 70px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            color: var(--white);
+            font-size: 28px;
+            box-shadow: 0 10px 20px rgba(30, 45, 83, 0.2);
+        }
+
+        .portal-tag {
+            background: #eef4ff;
+            color: var(--accent-blue);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 800;
+            display: inline-block;
+            margin-bottom: 15px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        h1 { 
+            font-size: 26px; 
+            margin-bottom: 8px; 
+            font-weight: 800; 
+            line-height: 1.2;
+        }
+
+        .subtitle {
+            color: var(--text-gray);
+            font-size: 13px;
+            margin-bottom: 40px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* --- Box-Shaped Menu Grid --- */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .dash-btn {
+            text-decoration: none;
+            padding: 35px 20px;
+            background: var(--btn-gray);
+            border-radius: 28px;
+            color: var(--primary-navy);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid transparent;
+        }
+
+        .dash-btn:hover {
+            background: var(--white);
+            border-color: var(--accent-blue);
+            color: var(--accent-blue);
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        .dash-btn i {
+            font-size: 32px;
+            color: var(--accent-blue);
+            transition: transform 0.3s ease;
+        }
+
+        .dash-btn:hover i {
+            transform: scale(1.1);
+        }
+
+        .dash-btn span {
+            font-weight: 700;
+            font-size: 13px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        /* --- Specific Button Styling --- */
+        .full-width {
+            grid-column: span 2;
+        }
+
+        .version-footer {
+            margin-top: 40px;
+            font-size: 10px;
+            color: #cbd5e1;
+            letter-spacing: 3px;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        @media (max-width: 600px) {
+            .card { padding: 40px 25px; }
+            h1 { font-size: 22px; }
+            .menu-grid { grid-template-columns: 1fr; }
+            .full-width { grid-column: span 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-nav">
+        <a href="/home" class="back-btn"><i class="fas fa-chevron-left"></i> BACK TO HOME</a>
+    </div>
+
+    <div class="card">
+        <div class="portal-icon">
+            <i class="fas fa-shield-halved"></i>
+        </div>
+        
+        <span class="portal-tag">✛ Secure Portal</span>
+        <h1>Admin Command Center</h1>
+        <p class="subtitle">Placement Management System</p>
+
+        <div class="menu-grid">
+            <a href="/manage_student" class="dash-btn">
+                <i class="fas fa-user-graduate"></i>
+                <span>Manage Students</span>
+            </a>
+
+            <a href="/manage_company" class="dash-btn">
+                <i class="fas fa-building"></i>
+                <span>Manage Companies</span>
+            </a>
+
+            <a href="/manage_jobs" class="dash-btn">
+                <i class="fas fa-briefcase"></i>
+                <span>Manage Job Roles</span>
+            </a>
+
+            <a href="/manage_application" class="dash-btn">
+                <i class="fas fa-file-invoice"></i>
+                <span>View Applications</span>
+            </a>
+
+            <a href="/manage_admin" class="dash-btn full-width">
+                <i class="fas fa-user-shield"></i>
+                <span>Manage Administrator Access</span>
+            </a>
+        </div>
+
+        <p class="version-footer">PMS • V2.0 • COMMAND CENTER</p>
+    </div>
+
+</body>
+</html>

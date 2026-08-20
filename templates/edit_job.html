@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Update Job</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+
+/* RESET */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:#f7f9fc;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+/* BACK */
+.top-nav{
+    position:absolute;
+    top:30px;
+    left:40px;
+}
+
+.back-btn{
+    text-decoration:none;
+    color:#4facfe;
+    font-weight:600;
+}
+
+/* CARD */
+.container{
+    background:white;
+    padding:45px;
+    border-radius:30px;
+    width:100%;
+    max-width:500px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.08);
+    animation: slideUp 0.8s ease;
+}
+
+/* HEADER */
+.header-section{
+    text-align:center;
+    margin-bottom:25px;
+}
+
+.header-section i{
+    font-size:40px;
+    color:#4facfe;
+}
+
+h2{
+    color:#1a2b4c;
+    margin-top:10px;
+}
+
+/* ERROR */
+.error-message{
+    background:#ffe6e6;
+    color:#ff4d4d;
+    padding:12px;
+    border-radius:10px;
+    margin-bottom:20px;
+    font-size:13px;
+}
+
+/* FORM */
+.form-group{
+    margin-bottom:18px;
+}
+
+label{
+    display:block;
+    font-size:12px;
+    color:#4facfe;
+    margin-bottom:5px;
+    font-weight:600;
+}
+
+.input-wrapper{
+    position:relative;
+}
+
+.input-wrapper i{
+    position:absolute;
+    left:15px;
+    top:50%;
+    transform:translateY(-50%);
+    color:#4facfe;
+}
+
+input{
+    width:100%;
+    padding:12px 12px 12px 45px;
+    border-radius:12px;
+    border:1px solid #ddd;
+    font-family:'Poppins';
+    outline:none;
+}
+
+/* BUTTON */
+button{
+    width:100%;
+    margin-top:20px;
+    padding:14px;
+    background:#4facfe;
+    color:white;
+    border:none;
+    border-radius:15px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 20px rgba(0,0,0,0.1);
+}
+
+/* FOOTER */
+.job-tag{
+    display:block;
+    text-align:center;
+    margin-top:20px;
+    font-size:11px;
+    color:#8892a6;
+}
+
+/* ANIMATION */
+@keyframes slideUp{
+    from{opacity:0; transform:translateY(40px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="top-nav">
+    <a href="update_job" class="back-btn">
+        <i class="fas fa-arrow-left"></i> Change ID
+    </a>
+</div>
+
+<div class="container">
+
+    <div class="header-section">
+        <i class="fas fa-briefcase"></i>
+        <h2>Update Job</h2>
+    </div>
+
+    {% if error %}
+    <div class="error-message">
+        <i class="fas fa-circle-exclamation"></i>
+        Update Failed: {{ error }}
+    </div>
+    {% endif %}
+
+    <form action="/save_job_update" method="POST">
+
+        <input type="hidden" name="job_id" value="{{job[0]}}">
+
+        <div class="form-group">
+            <label>Salary</label>
+            <div class="input-wrapper">
+                <input type="text" name="salary" value="{{job[2]}}" required>
+                <i class="fas fa-money-bill-trend-up"></i>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Required CGPA</label>
+            <div class="input-wrapper">
+                <input type="text" name="req_cgpa" value="{{job[3]}}" required>
+                <i class="fas fa-graduation-cap"></i>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Location</label>
+            <div class="input-wrapper">
+                <input type="text" name="job_location" value="{{job[4]}}" required>
+                <i class="fas fa-map-location-dot"></i>
+            </div>
+        </div>
+
+        <button type="submit">
+            Save Changes <i class="fas fa-rotate"></i>
+        </button>
+
+    </form>
+
+    <span class="job-tag">
+        JOB REF: {{job[0]}}
+    </span>
+
+</div>
+
+</body>
+</html>

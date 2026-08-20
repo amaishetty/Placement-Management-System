@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Update Job Role</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+
+/* RESET */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:#f7f9fc;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+/* BACK */
+.top-nav{
+    position:absolute;
+    top:30px;
+    left:40px;
+}
+
+.back-btn{
+    text-decoration:none;
+    color:#4facfe;
+    font-weight:600;
+}
+
+/* CARD */
+.container{
+    background:white;
+    padding:45px;
+    border-radius:30px;
+    width:100%;
+    max-width:420px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.08);
+    text-align:center;
+    animation: slideUp 0.8s ease;
+}
+
+/* ICON */
+.icon-header{
+    font-size:45px;
+    color:#4facfe;
+    margin-bottom:15px;
+}
+
+/* TITLE */
+h2{
+    color:#1a2b4c;
+    margin-bottom:20px;
+}
+
+/* INPUT */
+.input-group{
+    position:relative;
+    margin-bottom:20px;
+}
+
+.input-group i{
+    position:absolute;
+    left:15px;
+    top:50%;
+    transform:translateY(-50%);
+    color:#4facfe;
+}
+
+input{
+    width:100%;
+    padding:12px 12px 12px 45px;
+    border-radius:12px;
+    border:1px solid #ddd;
+    font-family:'Poppins';
+    outline:none;
+}
+
+/* BUTTON */
+button{
+    width:100%;
+    padding:14px;
+    background:#4facfe;
+    color:white;
+    border:none;
+    border-radius:12px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 20px rgba(0,0,0,0.1);
+}
+
+/* FOOTER */
+.helper-text{
+    display:block;
+    margin-top:15px;
+    font-size:12px;
+    color:#8892a6;
+}
+
+/* ANIMATION */
+@keyframes slideUp{
+    from{opacity:0; transform:translateY(40px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="top-nav">
+    <a href="manage_jobs" class="back-btn">
+        <i class="fas fa-arrow-left"></i> Manage Jobs
+    </a>
+</div>
+
+<div class="container">
+
+    <i class="fas fa-toolbox icon-header"></i>
+
+    <h2>Modify Job Role</h2>
+
+    <form method="POST">
+
+        <div class="input-group">
+            <input type="text" name="job_id" placeholder="Enter Job ID Number" required>
+            <i class="fas fa-key"></i>
+        </div>
+
+        <button type="submit">
+            Search & Edit <i class="fas fa-arrow-right"></i>
+        </button>
+
+    </form>
+
+    <span class="helper-text">
+        SYSTEM MODIFICATION PROTOCOL ACTIVE
+    </span>
+
+</div>
+
+</body>
+</html>

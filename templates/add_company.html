@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Placement Management System | Register Company</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-navy: #1e2d53;
+            --accent-blue: #5ba4e6;
+            --bg-light: #f8fbff;
+            --text-gray: #7a869a;
+            --white: #ffffff;
+            --btn-gray: #f1f5f9;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--primary-navy);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            padding: 40px 0;
+        }
+
+        /* --- Navigation --- */
+        .top-nav {
+            position: absolute;
+            top: 30px;
+            left: 40px;
+        }
+
+        .back-btn {
+            text-decoration: none;
+            color: var(--accent-blue);
+            font-weight: 700;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            letter-spacing: 0.5px;
+            transition: 0.3s;
+        }
+        
+        .back-btn:hover { transform: translateX(-5px); }
+
+        /* --- Main Card --- */
+        .card {
+            background: var(--white);
+            padding: 60px 50px;
+            border-radius: 40px;
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.06);
+            width: 100%;
+            max-width: 850px;
+            text-align: center;
+            border: 1px solid rgba(0, 0, 0, 0.01);
+            animation: slideUp 0.6s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- Progress Bar --- */
+        .progress-container {
+            width: 100%;
+            max-width: 300px;
+            margin: 0 auto 40px;
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+        }
+
+        .progress-line {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            height: 2px;
+            background: #eef4ff;
+            width: 100%;
+            z-index: 1;
+            transform: translateY(-50%);
+        }
+
+        .progress-active {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            height: 2px;
+            background: var(--accent-blue);
+            width: 0%;
+            z-index: 2;
+            transform: translateY(-50%);
+            transition: 0.4s ease;
+        }
+
+        .step-node {
+            width: 30px;
+            height: 30px;
+            background: var(--white);
+            border: 2px solid #eef4ff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 3;
+            font-size: 12px;
+            font-weight: 800;
+            transition: 0.4s;
+            color: #cbd5e1;
+        }
+
+        .step-node.active {
+            border-color: var(--accent-blue);
+            color: var(--accent-blue);
+            box-shadow: 0 0 15px rgba(91, 164, 230, 0.2);
+        }
+
+        /* --- Header Section --- */
+        .header-section {
+            margin-bottom: 35px;
+        }
+
+        .logo-icon {
+            background: var(--primary-navy);
+            width: 65px;
+            height: 65px;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: var(--white);
+            font-size: 24px;
+            box-shadow: 0 10px 20px rgba(30, 45, 83, 0.2);
+        }
+
+        .portal-tag {
+            background: #eef4ff;
+            color: var(--accent-blue);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 800;
+            display: inline-block;
+            margin-bottom: 12px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        h1 { font-size: 24px; font-weight: 800; color: var(--primary-navy); }
+
+        /* --- Form Styling --- */
+        .form-step {
+            display: none;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .form-step.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.98); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            text-align: left;
+        }
+
+        .full-width { grid-column: span 2; }
+
+        .input-group { display: flex; flex-direction: column; gap: 8px; }
+
+        label {
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--accent-blue);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-left: 5px;
+        }
+
+        .field-container { position: relative; }
+
+        .field-container i {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #bdc3c7;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px 14px 14px 48px;
+            border-radius: 15px;
+            border: 1px solid #edf2f7;
+            background: #fbfcfe;
+            color: var(--primary-navy);
+            font-family: inherit;
+            outline: none;
+            transition: 0.3s;
+            font-size: 14px;
+        }
+
+        input:focus {
+            background: var(--white);
+            border-color: var(--accent-blue);
+            box-shadow: 0 5px 15px rgba(91, 164, 230, 0.1);
+        }
+
+        /* --- Buttons --- */
+        .btn-container {
+            display: flex;
+            gap: 15px;
+            margin-top: 40px;
+        }
+
+        .nav-btn {
+            flex: 1;
+            padding: 18px;
+            border: none;
+            border-radius: 16px;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .next-btn { background: var(--primary-navy); color: white; }
+        .prev-btn { background: var(--btn-gray); color: var(--primary-navy); }
+        
+        .nav-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(30, 45, 83, 0.15);
+        }
+
+        .next-btn:hover { background: #141e3a; }
+
+        @media (max-width: 768px) {
+            .form-grid { grid-template-columns: 1fr; }
+            .full-width { grid-column: span 1; }
+            .card { padding: 40px 25px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="top-nav">
+    <a href="/manage_company" class="back-btn"><i class="fas fa-chevron-left"></i> BACK TO MANAGE</a>
+</div>
+
+<div class="card">
+    <div class="progress-container">
+        <div class="progress-line"></div>
+        <div class="progress-active" id="progress-active"></div>
+        <div class="step-node active" id="node-1">1</div>
+        <div class="step-node" id="node-2">2</div>
+    </div>
+
+    <form method="POST" id="companyForm">
+        
+        <!-- STEP 1 -->
+        <div class="form-step active" id="step-1">
+            <div class="header-section">
+                <div class="logo-icon"><i class="fas fa-building"></i></div>
+                <span class="portal-tag">Step 01</span>
+                <h1>Company Details</h1>
+            </div>
+            
+            <div class="form-grid">
+                <div class="input-group">
+                    <label>Official Company Name</label>
+                    <div class="field-container">
+                        <i class="fas fa-signature"></i>
+                        <input type="text" name="company_name" placeholder="e.g. Google LLC" required>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Registration ID</label>
+                    <div class="field-container">
+                        <i class="fas fa-hashtag"></i>
+                        <input type="text" name="company_id" placeholder="e.g. COMP-2024-01" required>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Corporate Location</label>
+                    <div class="field-container">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <input type="text" name="location" placeholder="e.g. New York, USA" required>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Industry Sector</label>
+                    <div class="field-container">
+                        <i class="fas fa-industry"></i>
+                        <input type="text" name="industry_type" placeholder="e.g. IT Services" required>
+                    </div>
+                </div>
+                <div class="input-group full-width">
+                    <label>Website Link</label>
+                    <div class="field-container">
+                        <i class="fas fa-globe"></i>
+                        <input type="text" name="website" placeholder="https://www.company.com">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="btn-container">
+                <button type="button" class="nav-btn next-btn" onclick="changeStep(1)">
+                    CONTACT DETAILS <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- STEP 2 -->
+        <div class="form-step" id="step-2">
+            <div class="header-section">
+                <div class="logo-icon"><i class="fas fa-user-tie"></i></div>
+                <span class="portal-tag">Step 02</span>
+                <h1>HR & Verification</h1>
+            </div>
+
+            <div class="form-grid">
+                <div class="input-group">
+                    <label>HR Manager Name</label>
+                    <div class="field-container">
+                        <i class="fas fa-user-tie"></i>
+                        <input type="text" name="hr_name" placeholder="e.g. Jane Smith" required>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>HR Contact Number</label>
+                    <div class="field-container">
+                        <i class="fas fa-phone-alt"></i>
+                        <input type="text" name="contact_no" placeholder="e.g. +1 888 000 111" required>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>HR Email Address</label>
+                    <div class="field-container">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" name="hr_email" placeholder="hr@company.com" required>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Admin ID</label>
+                    <div class="field-container">
+                        <i class="fas fa-shield-alt"></i>
+                        <input type="text" name="admin_id" placeholder="e.g. ADM-CORE-05" required>
+                    </div>
+                </div>
+                <div class="input-group full-width">
+                    <label>Company Description</label>
+                    <div class="field-container">
+                        <i class="fas fa-info-circle"></i>
+                        <input type="text" name="description" placeholder="Briefly describe the firm's specialization...">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="btn-container">
+                <button type="button" class="nav-btn prev-btn" onclick="changeStep(-1)">BACK</button>
+                <button type="submit" class="nav-btn next-btn">
+                    REGISTER COMPANY <i class="fas fa-check"></i>
+                </button>
+            </div>
+        </div>
+
+    </form>
+</div>
+
+<script>
+    function changeStep(n) {
+        const step1 = document.getElementById('step-1');
+        const step2 = document.getElementById('step-2');
+        const progress = document.getElementById('progress-active');
+        const node2 = document.getElementById('node-2');
+
+        if (n === 1) {
+            step1.classList.remove('active');
+            step2.classList.add('active');
+            progress.style.width = '100%';
+            node2.classList.add('active');
+        } else {
+            step2.classList.remove('active');
+            step1.classList.add('active');
+            progress.style.width = '0%';
+            node2.classList.remove('active');
+        }
+    }
+</script>
+
+</body>
+</html>

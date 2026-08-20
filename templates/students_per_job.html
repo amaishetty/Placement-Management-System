@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Job Analytics</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+
+/* RESET */
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:#f7f9fc;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* BACK */
+.top-nav{
+    position:absolute;
+    top:30px;
+    left:40px;
+}
+
+.back-btn{
+    text-decoration:none;
+    color:#4facfe;
+    font-weight:600;
+}
+
+/* CONTAINER */
+.container{
+    background:white;
+    padding:50px 40px;
+    border-radius:30px;
+    width:100%;
+    max-width:450px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.08);
+    text-align:center;
+    animation:fadeSlide 0.6s ease;
+}
+
+/* HEADER */
+.header-icon{
+    font-size:50px;
+    color:#4facfe;
+    margin-bottom:15px;
+}
+
+h2{
+    color:#1a2b4c;
+    margin-bottom:30px;
+}
+
+/* INPUT */
+.input-group{
+    text-align:left;
+    margin-bottom:25px;
+}
+
+label{
+    font-size:12px;
+    color:#4facfe;
+    margin-bottom:5px;
+    display:block;
+    font-weight:600;
+}
+
+.field-wrapper{
+    position:relative;
+}
+
+.field-wrapper i{
+    position:absolute;
+    left:15px;
+    top:50%;
+    transform:translateY(-50%);
+    color:#4facfe;
+}
+
+/* INPUT FIELD */
+input{
+    width:100%;
+    padding:14px 14px 14px 45px;
+    border-radius:12px;
+    border:1px solid #ddd;
+    font-family:'Poppins';
+    outline:none;
+}
+
+/* BUTTON */
+button{
+    width:100%;
+    padding:14px;
+    background:#4facfe;
+    color:white;
+    border:none;
+    border-radius:12px;
+    font-weight:600;
+    cursor:pointer;
+}
+
+button:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 20px rgba(0,0,0,0.1);
+}
+
+/* ANIMATION */
+@keyframes fadeSlide{
+    from{opacity:0; transform:translateY(30px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="top-nav">
+    <a href="/placement_operations" class="back-btn">
+        <i class="fas fa-arrow-left"></i> Operations
+    </a>
+</div>
+
+<div class="container">
+
+    <i class="fas fa-users-viewfinder header-icon"></i>
+
+    <h2>Application Volume</h2>
+
+    <form action="/students_per_job_result" method="post">
+
+        <div class="input-group">
+            <label>Designation / Job Role</label>
+
+            <div class="field-wrapper">
+
+                <!-- SAME INPUT -->
+                <input type="text" name="job_role"
+                       placeholder="e.g. Data Analyst" required>
+
+                <!-- ICON -->
+                <i class="fas fa-briefcase"></i>
+
+            </div>
+        </div>
+
+        <button type="submit">
+            Get Statistics <i class="fas fa-chart-simple"></i>
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>
